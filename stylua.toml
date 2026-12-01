@@ -1,0 +1,7 @@
+# 코드 스타일 (D-38). `stylua --check src`로 확인하고, `stylua src`로 고친다.
+column_width = 120
+line_endings = "Unix"
+indent_type = "Tabs"
+indent_width = 4
+quote_style = "AutoPreferDouble"
+call_parentheses = "Always"

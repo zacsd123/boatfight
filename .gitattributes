@@ -1,0 +1,2 @@
+# 줄바꿈은 LF로 고정한다 (D-38). Windows에서도 `stylua --check`가 통과하도록 하기 위함.
+* text=auto eol=lf

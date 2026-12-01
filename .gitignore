@@ -1,0 +1,18 @@
+# Rojo가 만드는 파일
+sourcemap.json
+
+# 패키지 관리자(Wally 등)가 repo 루트에 설치하는 폴더 (D-42).
+# 루트에서만 무시한다. src/server/Packages/(ProfileStore 등 서버 전용 외부 모듈, DEVELOPMENT.md §6-1)는
+# 직접 받아서 넣는 파일이라 추적해야 하기 때문.
+/Packages/
+/ServerPackages/
+/DevPackages/
+
+# Studio가 만드는 잠금 파일
+*.rbxl.lock
+*.rbxlx.lock
+# 참고: places/ 폴더의 .rbxl 백업은 일부러 추적한다 (DEVELOPMENT.md §6-3). 그래서 *.rbxl은 무시하지 않는다.
+
+# 운영체제가 만드는 파일
+Thumbs.db
+.DS_Store

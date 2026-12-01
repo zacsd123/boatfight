@@ -1,0 +1,2 @@
+# 정적 검사 (D-38). `selene src`로 실행한다. Roblox 표준 라이브러리 정의를 쓴다.
+std = "roblox"
