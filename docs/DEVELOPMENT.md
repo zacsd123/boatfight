@@ -25,6 +25,8 @@
 4. Opus는 문서를 직접 고치지 않고 결과(통과 또는 문제 목록)만 전달한다. Sonnet이 그 결과를 §10에 `[검증 완료]` 또는 문제 목록으로 옮겨 적는다. 통과 결과를 옮겨 적을 때는 해당 `[Opus]` 체크박스도 `[x] … (Opus 검증, YYYY-MM-DD)`로 체크한다. 통과 결과 없이는 체크하지 않는다 (D-45).
 5. 문제 목록이 있으면 Sonnet이 고치고 다시 `[검증 대기]`로 남긴 뒤 재검증한다.
 
+repo 파일 수정과 커밋은 컴퓨터의 Claude Code(Sonnet 5.5)가 직접 한다. claude.ai 쪽 Sonnet이 원격 도구로 PC에 쓰는 것은 컴퓨터의 Claude Code를 쓸 수 없을 때만 한다 (D-52).
+
 ### 상태 표기
 
 | 표기 | 의미 |
@@ -40,8 +42,8 @@
 
 | 항목 | 내용 |
 |---|---|
-| 현재 단계 | 1단계 기본 세팅 → **1-2 개발 환경** (파일 작업 검증 완료) |
-| 다음 할 일 | ① 사용자: Studio 작업 ② 컴퓨터의 Claude Code(Sonnet 5.5): `.vscode/extensions.json`·`.claude/settings.json` 생성 후 로컬 명령 작업 (둘 다 §8 1-2 체크리스트) |
+| 현재 단계 | 1단계 기본 세팅 → **1-2 개발 환경** (파일 작업 검증 완료, 로컬 도구 설치·검사·`rojo serve`까지 완료) |
+| 다음 할 일 | ① 사용자: Studio 작업 (§8 1-2 "Roblox Studio — 사용자" 7개. Rojo 플러그인 Connect는 `localhost:34872`) ② Claude Code(로컬): 미커밋 작업 커밋 → 원격 연결 → (MCP 연결 후) 플레이테스트 확인·커밋·태그 `setup-done` → (Opus 최종 검증 뒤) push ③ Opus: 1-2 최종 검증 |
 | 확인이 필요한 결정 | D-09 ~ D-18 (GDD를 쓰면서 Claude가 채운 세부 규칙. 특히 D-09는 원래 아이디어와 다름) |
 | 마지막 갱신 | 2026-12-01 |
 
@@ -161,6 +163,12 @@
 | D-44 | 로컬 Claude Code 세션의 기본 모델을 `.claude/settings.json`으로 Sonnet 5.5 고정 | 제안 | Claude (Opus) | 2026-12-01 | .claude/settings.json, CLAUDE.md | D-34를 로컬 세션에서 보장. Claude Code는 repo 폴더에서 시작해야 적용됨. PC 반영: 원격 쓰기 차단으로 1-2 로컬 작업에서 생성 (2026-12-01) |
 | D-45 | `[Opus]` 체크박스는 Opus의 통과 결과를 Sonnet이 §10에 옮겨 적을 때 Sonnet이 `(Opus 검증, 날짜)`로 체크. 통과 결과 없이는 체크하지 않음 | 제안 | Claude (Opus) | 2026-12-01 | CLAUDE.md, §0, §7-1 | D-34(Opus는 문서를 고치지 않음)와 맞추기 위함 |
 | D-46 | 로컬 Claude Code 세션의 노력 수준을 .claude/settings.json의 effortLevel로 xhigh 고정 | 제안 | Claude (Opus) | 2026-12-01 | .claude/settings.json, CLAUDE.md, §8 1-2 | D-35 적용 방법. 프로젝트 설정의 effortLevel은 모든 모델에 적용. --effort, CLAUDE_CODE_EFFORT_LEVEL, .claude/settings.local.json이 더 우선. PC 반영은 D-44와 같이 1-2 로컬 작업에서 생성 |
+| D-47 | 커밋 단위: 작은 할 일(§8 체크박스 한 항목)이 끝날 때마다 커밋 | 확정 | 사용자 지시 ("커밋은 작은 할 일이 끝날때마다 진행해야해") | 2026-12-01 | CLAUDE.md, §6-3, §8 | 이전에는 커밋 시점 규칙이 없었고 1-2는 마지막 항목에서 한 번에 커밋할 예정이었음. claude.ai 쪽 Sonnet이 PC에 쓴 파일은 컴퓨터의 Claude Code가 이어서 커밋 |
+| D-48 | push 단위: 세부 단계(1-1, 1-2, 2-A, 2-B, 2-C, M1~M7)가 끝날 때마다 push | 확정 | 사용자 지시 ("단계별로 푸시해야하고", 세부 단계마다 선택) | 2026-12-01 | CLAUDE.md, §6-3, §8 | 이전: 원격 push는 사용자가 요청할 때만 (Opus 명세 → Sonnet 작성, CLAUDE.md, 2026-12-01 변경). 1-1은 원격 연결 전에 끝나서 1-2 push에 함께 올라감 |
+| D-49 | 원격 저장소 origin: https://github.com/zacsd123/boatfight.git | 확정 | 사용자 지정 | 2026-12-01 | §6-3, §8 1-2 | 연결은 컴퓨터의 Claude Code가 `git remote add origin`으로 |
+| D-50 | push 시점: 세부 단계의 [Opus] 최종 검증 통과 뒤. 그 밖의 push와 강제 push는 사용자에게 먼저 물음 | 제안 | Claude (Opus) | 2026-12-01 | CLAUDE.md, §6-3, §8 | 검증된 상태만 원격에 올리기 위함 |
+| D-51 | PC 쓰기 순서: 파일 편집이 모두 끝난 뒤 별도 단계로 PC에 쓰고(편집과 동시 실행 금지), 쓴 뒤 Opus가 PC 파일을 받아 바이트 단위로 대조 | 제안 | Claude (Opus) | 2026-12-01 | §7-1, CLAUDE.md | 2026-12-01 덮어쓰기 사고 재발 방지 (§10) |
+| D-52 | repo 파일 수정과 커밋은 컴퓨터의 Claude Code(Sonnet 5.5)가 직접 한다. claude.ai 쪽 Sonnet이 원격 도구로 PC에 쓰는 것은 컴퓨터의 Claude Code를 쓸 수 없을 때만 | 제안 | Claude (Opus) | 2026-12-01 | CLAUDE.md, §0 | 원격 쓰기에서 2건 발생(동시 실행으로 예전 버전 덮어쓰기, 저장 지연으로 직전 편집본 반영). Opus는 PC 파일과 git 기록을 받아 검증만 |
 
 ---
 
@@ -191,6 +199,9 @@ Claude도 같은 절차를 따른다. 대화 중에 Claude가 새로 제안한 �
 | 2026-12-01 | 검증 2차 수정: 결정 D-45 추가 (`[Opus]` 체크박스 규칙), D-40 비고에 이전 내용 기록, §0·§7-1·CLAUDE.md 규칙 수정, §8 1-2 selene 항목에 결과 기록 위치 명시 | Opus 검증 2차에서 지적 3건 (`[Opus]` 체크박스 규칙이 새 흐름과 불일치, D-40 변경 이력 누락, selene 결과 기록 위치 누락) | DEVELOPMENT, CLAUDE.md |
 | 2026-12-01 | 커밋 후 확인 반영: `.vscode/extensions.json`·`.claude/settings.json`이 원격 쓰기 차단으로 PC에 없는 사실을 §8 1-2·§6-1·§1에 반영하고, 두 파일 생성을 첫 로컬 항목으로 추가, D-44 비고 보강 | Opus 커밋 후 확인에서 문서가 실제와 다름을 지적 | DEVELOPMENT |
 | 2026-12-01 | D-35 확정(노력 수준 항상 xhigh), D-46 추가, `.claude/settings.json`에 `effortLevel` 추가, CLAUDE.md 노력 수준 섹션 교체, §1·§6-1·§8 1-2 갱신 | 사용자 결정 "항상 엑스트라 하이로 해둬" | DEVELOPMENT, CLAUDE.md, .claude/settings.json |
+| 2026-12-01 | 사고·복구: 검증 결과 기록 중 편집과 PC 쓰기를 동시에 실행해 PC의 `docs/DEVELOPMENT.md`가 예전 버전(42129바이트)으로 덮임. 보존 사본으로 사용자 승인 후 복구 (45723바이트) | 병렬 실행 실수. 재발 방지는 D-51 | DEVELOPMENT |
+| 2026-12-01 | Git 규칙: D-47(작은 할 일마다 커밋), D-48(세부 단계마다 push), D-49(origin), D-50(push는 Opus 검증 뒤), D-51(PC 쓰기 순서) 추가. 이전 "push는 사용자가 요청할 때만" 변경 | 사용자 지시 ("단계별로 푸시해야하고, 커밋은 작은 할 일이 끝날때마다 진행해야해") | DEVELOPMENT, CLAUDE.md |
+| 2026-12-01 | 작업 주체 규칙: D-52(repo 파일 수정과 커밋은 컴퓨터의 Claude Code가 직접, claude.ai 쪽 Sonnet의 원격 쓰기는 컴퓨터의 Claude Code를 쓸 수 없을 때만) 추가. §0·CLAUDE.md 역할에 반영 | 원격 쓰기에서 사고 2건 (동시 실행으로 예전 버전 덮어쓰기, 저장 지연으로 직전 편집본 반영, §10) | DEVELOPMENT, CLAUDE.md |
 
 ---
 
@@ -246,6 +257,9 @@ boatfight-repo/
 - 커밋 메시지: `M2: 포물선 궤적 미리보기 추가`처럼 마일스톤 번호로 시작한다. 마일스톤 밖의 1~2단계 작업은 단계 번호로 시작한다 (예: `1-2: 개발 환경 파일 추가`, D-43).
 - 마일스톤이 끝나면 태그를 단다: `m1-done`, `m2-done` … 1-2 완료 태그는 `setup-done` (D-43).
 - 맵·모델은 Roblox 클라우드 버전 기록으로 관리하고, 마일스톤마다 `places/`에 .rbxl 백업을 남긴다 (파일이 커지면 Git LFS).
+- 작은 할 일(§8 체크박스 한 항목)이 끝날 때마다 커밋한다 (D-47).
+- push는 세부 단계(1-1, 1-2, 2-A, 2-B, 2-C, M1~M7)가 끝나고 [Opus] 최종 검증을 통과한 뒤에 한다. 그 밖의 push와 강제 push는 사용자에게 먼저 묻는다 (D-48, D-50).
+- 원격 저장소 origin은 https://github.com/zacsd123/boatfight.git 이다 (D-49).
 
 ---
 
@@ -277,6 +291,7 @@ Sonnet이 §10에 `[검증 대기]`로 남긴 작업을 Opus가 아래 순서로
 5. **문서 일치**: 체크박스·§1·§10이 실제 작업과 맞는지, 결정 기록(§3·§5)의 상태와 출처가 실제 대화와 맞는지 확인한다.
 6. **게임 로직** (M1부터): 코드 리뷰로 서버 권한, Remote 검증, Config 사용 (§6-2)을 확인하고, MCP 플레이테스트의 콘솔 로그와 스크린샷을 본다.
 7. **결과 기록**: Opus가 결과를 전달하면 Sonnet이 §10에 `[검증 완료]` 또는 문제 목록으로 옮겨 적는다. 통과면 해당 `[Opus]` 항목도 `[x] … (Opus 검증, YYYY-MM-DD)`로 체크하고, 통과 결과 없이는 체크하지 않는다 (D-45).
+8. **PC 반영 확인**: PC에 쓴 파일은 Opus가 다시 받아 검증본과 바이트 단위로 대조한다 (D-51).
 
 ---
 
@@ -308,7 +323,7 @@ Sonnet이 §10에 `[검증 대기]`로 남긴 작업을 Opus가 아래 순서로
 
 `.claude/settings.json`이 만들어지기 전까지는 첫 로컬 세션을 `/model`로 Sonnet 5.5, `/effort xhigh`로 설정해서 시작한다. 파일이 생긴 뒤에는 Claude Code를 repo 폴더에서 시작하면 자동으로 적용된다 (D-44, D-46).
 
-- [ ] [Claude Code·로컬] .vscode/extensions.json, .claude/settings.json 생성 (원격 도구로는 .vscode·.claude 폴더에 쓸 수 없어 로컬에서 만든다. .claude/settings.json은 Claude Code 설정 파일이라 권한 확인 창이 뜨면 사용자가 승인하거나 사용자가 직접 만든다)
+- [x] [Claude Code·로컬] .vscode/extensions.json, .claude/settings.json 생성 (원격 도구로는 .vscode·.claude 폴더에 쓸 수 없어 로컬에서 만든다. .claude/settings.json은 Claude Code 설정 파일이라 권한 확인 창이 뜨면 사용자가 승인하거나 사용자가 직접 만든다) (Sonnet 5.5, 2026-12-01 — 아래 내용 그대로 생성)
   `.vscode/extensions.json`:
   ```json
   {
@@ -328,21 +343,21 @@ Sonnet이 §10에 `[검증 대기]`로 남긴 작업을 Opus가 아래 순서로
   	"effortLevel": "xhigh"
   }
   ```
-- [ ] [Claude Code·로컬] Git 설치 확인 → repo 폴더에서 `git init` + 첫 커밋 (GitHub 원격은 선택)
-- [ ] [Claude Code·로컬] Rokit 설치 (Windows): PowerShell에서
+- [x] [Claude Code·로컬] Git 설치 확인 → repo 폴더에서 `git init` + 첫 커밋 (GitHub 원격은 선택) (Sonnet 5.5, 2026-12-01 — git 2.48.1, 브랜치 `main`, 커밋 `0fbcac7` "1-2: 개발 환경 파일 추가", 원격 없음)
+- [x] [Claude Code·로컬] Rokit 설치 (Windows): PowerShell에서
   `Invoke-RestMethod https://raw.githubusercontent.com/rojo-rbx/rokit/main/scripts/install.ps1 | Invoke-Expression`
-  또는 GitHub 릴리스에서 `rokit.exe`를 받아 더블클릭. 설치 후 터미널을 새로 연다
-- [ ] [Claude Code·로컬] 새 터미널에서 repo 폴더로 이동해 실행 (`rokit.toml`이 이때 만들어진다, D-19):
+  또는 GitHub 릴리스에서 `rokit.exe`를 받아 더블클릭. 설치 후 터미널을 새로 연다 (사용자가 직접 설치, Claude Code가 rokit 1.2.0 확인 — Sonnet 5.5, 2026-12-01. Claude Code가 실행한 설치 스크립트는 자동 권한 검사에서 거부됐었음)
+- [x] [Claude Code·로컬] 새 터미널에서 repo 폴더로 이동해 실행 (`rokit.toml`이 이때 만들어진다, D-19): (Sonnet 5.5, 2026-12-01 — 고정된 버전: rojo 7.7.1, StyLua 2.6.0, selene 0.33.0. `rokit add`는 신뢰 확인 창이 필요한데 Claude Code에서는 대화형 입력이 없어, 이 세 도구만 `rokit trust rojo-rbx/rojo JohnnyMorganz/StyLua Kampfkarren/selene`으로 신뢰 처리한 뒤 add함)
   ```
   rokit init
   rokit add rojo-rbx/rojo
   rokit add JohnnyMorganz/StyLua
   rokit add Kampfkarren/selene
   ```
-- [ ] [Claude Code·로컬] Rojo Studio 플러그인 설치: `rojo plugin install` (또는 Creator Store의 Rojo 플러그인)
-- [ ] [Claude Code·로컬] VS Code 확장 설치: `code --install-extension <id>` ×4 (`JohnnyMorganz.luau-lsp`, `evaera.vscode-rojo`, `JohnnyMorganz.stylua`, `Kampfkarren.selene-vscode`)
-- [ ] [Claude Code·로컬] `stylua --check src` + `selene src` 통과 확인 (selene 결과는 §10에 기록, §7-1)
-- [ ] [Claude Code·로컬] `rojo serve` 실행
+- [x] [Claude Code·로컬] Rojo Studio 플러그인 설치: `rojo plugin install` (또는 Creator Store의 Rojo 플러그인) (Sonnet 5.5, 2026-12-01 — `%LOCALAPPDATA%\Roblox\Plugins\RojoManagedPlugin.rbxm` 생성 확인. Studio가 열려 있었다면 재시작해야 보일 수 있음)
+- [x] [Claude Code·로컬] VS Code 확장 설치: `code --install-extension <id>` ×4 (`JohnnyMorganz.luau-lsp`, `evaera.vscode-rojo`, `JohnnyMorganz.stylua`, `Kampfkarren.selene-vscode`) (Sonnet 5.5, 2026-12-01 — luau-lsp 1.70.1은 이미 설치돼 있었고, vscode-rojo 2.1.2·stylua 1.7.2·selene-vscode 1.5.1을 새로 설치, `code --list-extensions`로 4개 확인)
+- [x] [Claude Code·로컬] `stylua --check src` + `selene src` 통과 확인 (selene 결과는 §10에 기록, §7-1) (Sonnet 5.5, 2026-12-01 — stylua 2.6.0 통과, selene 0.33.0: 0 errors · 0 warnings · 0 parse errors)
+- [x] [Claude Code·로컬] `rojo serve` 실행 (Sonnet 5.5, 2026-12-01 — 터미널 탭 "rojo serve"에서 실행 중, `localhost:34872`. 탭을 닫거나 Ctrl-C 하면 멈추니 Studio 연결이 끝날 때까지 두기)
 
 **Roblox Studio — 사용자**
 
@@ -357,8 +372,11 @@ Sonnet이 §10에 `[검증 대기]`로 남긴 작업을 Opus가 아래 순서로
 - [ ] [사용자] Manage MCP Servers에서 초록 표시로 연결 확인
 
 **연결 확인과 마무리**
+- [ ] [Claude Code·로컬] 미커밋 작업 커밋 (작은 할 일 단위, D-47): ① rokit.toml (도구 버전 고정) ② docs/DEVELOPMENT.md·CLAUDE.md (1-2 로컬 작업 기록, Git 규칙 D-47~D-51)
+- [ ] [Claude Code·로컬] 원격 연결: git remote add origin https://github.com/zacsd123/boatfight.git (D-49). push는 1-2 최종 검증 뒤
 - [ ] [Claude Code·로컬] (MCP 연결 후) 플레이테스트 실행 → 서버·클라이언트 시작 출력 확인 (`get_console_output`로 `[BoatFight] 서버 시작 v0.0.1 (서비스 0개)`와 `[BoatFight] 클라이언트 시작 v0.0.1 (플레이어 …, 컨트롤러 0개)` 확인) → 커밋 + 태그 `setup-done`
 - [ ] [Opus] 1-2 최종 검증 (§7-1)
+- [ ] [Claude Code·로컬] push: git push -u origin main 후 git push origin setup-done (1-2 끝, D-48·D-50)
 
 **막히면**
 - `rojo`나 `rokit` 명령을 못 찾음 → 터미널(또는 VS Code)을 완전히 껐다 켠다.
@@ -512,6 +530,13 @@ Throwable (Model, PrimaryPart = Body)
 
 최신 항목을 위에 추가한다.
 
+- **2026-12-01** — [사고·해결] (Sonnet 5.5, claude.ai): Git 규칙 반영본을 PC에 쓸 때 커밋 도구가 저장 지연으로 직전 편집본(49626바이트)을 올려 §10의 Opus 검증 완료 줄만 빠짐. 재시도는 자동 권한 검사에서 막혀 중단. 컴퓨터의 Claude Code가 줄을 추가해 해결
+- **2026-12-01** — [검증 완료] (Opus): Git 규칙 반영 통과. D-47~D-51 상태·출처가 사용자 지시와 일치, CLAUDE.md·§6-3·§7-1·§8 1-2 일치
+- **2026-12-01** — [검증 대기] Git 규칙 반영 (Sonnet 5.5): D-47~D-51 추가, §6-3·§7-1·§8 1-2·§1·CLAUDE.md 갱신. 결정 5개 추가 (확정 3 · 제안 2).
+- **2026-12-01** — [사고·복구] (Sonnet 5.5, claude.ai): 검증 결과 기록 중 편집과 PC 쓰기를 동시에 실행해 PC의 docs/DEVELOPMENT.md를 예전 버전(42129바이트)으로 덮어씀 → 컴퓨터의 Claude Code가 쓴 1-2 로컬 작업 기록이 PC에서 빠짐. 복구 재시도는 자동 권한 검사에서 막혀 중단. 보존 사본으로 사용자 승인 후 복구 (45723바이트, Opus가 md5 대조로 일치 확인)
+- **2026-12-01** — [검증 완료] (Opus): 1-2 로컬 작업 중간 확인 통과. git 커밋 0fbcac7(1-2: 개발 환경 파일 추가, 14개 파일)의 내용이 검증본과 일치, .vscode/extensions.json·.claude/settings.json이 검증본과 바이트 단위로 같음, rokit.toml 고정 버전(rojo 7.7.1·StyLua 2.6.0·selene 0.33.0) 확인, selene 0 errors·0 warnings 기록 확인, Rokit 설치 스크립트 거부 시 우회하지 않고 멈춘 것 확인. 미커밋: rokit.toml, docs/DEVELOPMENT.md (마지막 항목에서 커밋 예정). [Opus] 1-2 최종 검증은 아직
+- **2026-12-01** — [검증 대기] 1-2 로컬 작업 나머지 (Sonnet 5.5, 컴퓨터의 Claude Code): 사용자가 Rokit 1.2.0을 직접 설치한 뒤 ① `rokit init` → `rokit.toml` 생성, `rokit trust`(세 도구만)로 신뢰 처리 후 `rokit add` ×3 → rojo 7.7.1 · StyLua 2.6.0 · selene 0.33.0 고정 ② `rojo plugin install` → `RojoManagedPlugin.rbxm` 생성 ③ `stylua --check src` 통과, **selene 결과: 0 errors · 0 warnings · 0 parse errors** (§7-1 4번) ④ `rojo serve` 실행 중 (`localhost:34872`, 터미널 탭). 남은 것: [사용자] Studio 작업 7개, MCP 연결 후 플레이테스트 확인·커밋(`rokit.toml` 미커밋 상태)·`setup-done` 태그, [Opus] 최종 검증. 결정 변경 없음 (D-19 비고대로 도구 버전은 `rokit add` 시점의 최신).
+- **2026-12-01** — [검증 대기] 1-2 로컬 작업 일부 (Sonnet 5.5, 컴퓨터의 Claude Code): ① `.vscode/extensions.json`·`.claude/settings.json`을 §8 코드 블록 내용 그대로 생성 ② `git init -b main` + 첫 커밋 `0fbcac7` (`1-2: 개발 환경 파일 추가`, 14개 파일) ③ VS Code 확장 4개 설치 확인. **막힌 곳**: Rokit 설치 스크립트(`rojo-rbx/rokit` `install.ps1`, 내용을 읽어 확인한 뒤 `Invoke-Expression`으로 실행 시도)가 Claude Code 자동 권한 검사에서 거부됨 → 우회하지 않고 멈춤. 그래서 `rokit init`·`rokit add`, `rojo plugin install`, `stylua --check`·`selene src`(selene 결과 기록 포함), `rojo serve`와 그 뒤 항목은 미착수. 결정 변경 없음.
 - **2026-12-01** — [검증 완료] (Opus): 노력 수준 xhigh 고정 통과. settings.json 키 3개(model, effortLevel=xhigh) 확인, §8 코드 블록과 파일 일치, D-35·D-46 기록 정확
 - **2026-12-01** — [검증 대기] 노력 수준 xhigh 고정 (Sonnet 5.5): ① D-35 확정(항상 xhigh), D-46 추가 ② `.claude/settings.json`에 `effortLevel: xhigh` 추가, §8 1-2 코드 블록 동일하게 갱신 ③ `CLAUDE.md` 노력 수준 섹션·역할 줄 수정 ④ §1·§5·§6-1·§8 1-2 안내 갱신. 결정 1개 추가 (제안 1), 1개 확정.
 - **2026-12-01** — [검증 완료] (Opus): 커밋 후 확인 수정 통과. PC의 DEVELOPMENT.md가 검증본과 일치. 1-2 파일 작업 끝 — 남은 것은 §8 1-2의 로컬·사용자 항목
