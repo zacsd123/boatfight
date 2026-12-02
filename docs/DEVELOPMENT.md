@@ -530,6 +530,7 @@ Throwable (Model, PrimaryPart = Body)
 
 최신 항목을 위에 추가한다.
 
+- **2026-12-02** — [검증 완료] (Opus): 1-2 커밋·원격 연결·D-52 반영 통과. 커밋 4개(0fbcac7, 990301a, ce71ccf, 702cf91) git fsck 이상 없음, HEAD와 PC 파일 일치, origin = https://github.com/zacsd123/boatfight.git 확인, push 없음 확인, D-52·§0·§5·CLAUDE.md 역할·§10 순서 일치
 - **2026-12-02** — [검증 대기] 1-2 커밋·원격 연결·D-52 반영 (Sonnet 5.5, 컴퓨터의 Claude Code): ① §10에 [사고·해결]·[검증 완료](Git 규칙 반영) 두 줄 추가 ② D-52(repo 수정·커밋은 컴퓨터의 Claude Code가 직접) 추가 — §3 작업 방식 표, §5, §0, CLAUDE.md 역할 ③ 커밋 3개: `990301a` 도구 버전 고정(rokit.toml), `ce71ccf` 개발 문서·작업 규칙 갱신(D-47~D-52), 이 줄을 담은 커밋 ④ `git remote add origin https://github.com/zacsd123/boatfight.git` (D-49), push는 하지 않음 ⑤ §8 1-2 해당 두 항목 체크, §1 갱신. 커밋 전 `stylua --check src` 통과·selene 0 errors · 0 warnings. 결정 1개 추가 (제안 1). 남은 것: [사용자] Studio 작업, MCP 연결 후 플레이테스트 확인·`setup-done` 태그, [Opus] 최종 검증, push
 - **2026-12-01** — [사고·해결] (Sonnet 5.5, claude.ai): Git 규칙 반영본을 PC에 쓸 때 커밋 도구가 저장 지연으로 직전 편집본(49626바이트)을 올려 §10의 Opus 검증 완료 줄만 빠짐. 재시도는 자동 권한 검사에서 막혀 중단. 컴퓨터의 Claude Code가 줄을 추가해 해결
 - **2026-12-01** — [검증 완료] (Opus): Git 규칙 반영 통과. D-47~D-51 상태·출처가 사용자 지시와 일치, CLAUDE.md·§6-3·§7-1·§8 1-2 일치
