@@ -42,10 +42,10 @@ repo 파일 수정과 커밋은 컴퓨터의 Claude Code(Sonnet 5.5)가 직접 �
 
 | 항목 | 내용 |
 |---|---|
-| 현재 단계 | 1단계 기본 세팅 → **1-2 개발 환경** (파일 작업 검증 완료, 로컬 도구 설치·검사·`rojo serve`·커밋·원격 연결까지 완료, push 전) |
-| 다음 할 일 | ① 사용자: Studio 작업 (§8 1-2 "Roblox Studio — 사용자" 7개. Rojo 플러그인 Connect는 `localhost:34872`) ② Claude Code(로컬): (MCP 연결 후) 플레이테스트 확인·커밋·태그 `setup-done` → (Opus 최종 검증 뒤) push ③ Opus: 1-2 최종 검증 |
+| 현재 단계 | 1단계 기본 세팅 → **1-2 개발 환경** (파일 작업 검증 완료, 로컬 도구 설치·검사·`rojo serve`·커밋·원격 연결·플레이테스트 확인·태그 `setup-done`까지 완료, push 전) |
+| 다음 할 일 | ① 사용자: Studio 작업 체크박스 7개 확인·체크 (§8 1-2 "Roblox Studio — 사용자". 플레이테스트 때 Studio 연결·Rojo 동기화·MCP는 동작했음. Place ID 기록 칸은 비어 있음) ② Opus: 1-2 최종 검증 ③ Claude Code(로컬): 검증 통과 뒤 push (`git push -u origin main` → `git push origin setup-done`) |
 | 확인이 필요한 결정 | D-09 ~ D-18 (GDD를 쓰면서 Claude가 채운 세부 규칙. 특히 D-09는 원래 아이디어와 다름) |
-| 마지막 갱신 | 2026-12-02 |
+| 마지막 갱신 | 2026-12-03 |
 
 ---
 
@@ -374,7 +374,7 @@ Sonnet이 §10에 `[검증 대기]`로 남긴 작업을 Opus가 아래 순서로
 **연결 확인과 마무리**
 - [x] [Claude Code·로컬] 미커밋 작업 커밋 (작은 할 일 단위, D-47): ① rokit.toml (도구 버전 고정) ② docs/DEVELOPMENT.md·CLAUDE.md (1-2 로컬 작업 기록, Git 규칙 D-47~D-51) (Sonnet 5.5, 2026-12-02 — ① `990301a` "1-2: 도구 버전 고정 (rokit.toml)" ② `ce71ccf` "1-2: 개발 문서·작업 규칙 갱신 (1-2 로컬 작업 기록, Git 규칙 D-47~D-52)". 커밋 전 `stylua --check src` 통과, selene 0 errors · 0 warnings · 0 parse errors)
 - [x] [Claude Code·로컬] 원격 연결: git remote add origin https://github.com/zacsd123/boatfight.git (D-49). push는 1-2 최종 검증 뒤 (Sonnet 5.5, 2026-12-02 — `git remote -v`로 origin 확인, push는 하지 않음)
-- [ ] [Claude Code·로컬] (MCP 연결 후) 플레이테스트 실행 → 서버·클라이언트 시작 출력 확인 (`get_console_output`로 `[BoatFight] 서버 시작 v0.0.1 (서비스 0개)`와 `[BoatFight] 클라이언트 시작 v0.0.1 (플레이어 …, 컨트롤러 0개)` 확인) → 커밋 + 태그 `setup-done`
+- [x] [Claude Code·로컬] (MCP 연결 후) 플레이테스트 실행 → 서버·클라이언트 시작 출력 확인 (`get_console_output`로 `[BoatFight] 서버 시작 v0.0.1 (서비스 0개)`와 `[BoatFight] 클라이언트 시작 v0.0.1 (플레이어 …, 컨트롤러 0개)` 확인) → 커밋 + 태그 `setup-done` (Sonnet 5.5, 2026-12-03 — Studio MCP `start_stop_play`로 플레이테스트 실행, 서버·클라이언트 출력 두 줄 확인 후 중지. 태그 `setup-done`는 이 기록을 담은 커밋에 붙임)
 - [ ] [Opus] 1-2 최종 검증 (§7-1)
 - [ ] [Claude Code·로컬] push: git push -u origin main 후 git push origin setup-done (1-2 끝, D-48·D-50)
 
@@ -530,6 +530,7 @@ Throwable (Model, PrimaryPart = Body)
 
 최신 항목을 위에 추가한다.
 
+- **2026-12-03** — [검증 대기] 1-2 플레이테스트 확인·태그 (Sonnet 5.5, 컴퓨터의 Claude Code): ① Studio MCP로 연결된 Studio("보트 전투", placeId 132046617255135)에서 플레이테스트 실행 → 출력 창에 `[BoatFight] 서버 시작 v0.0.1 (서비스 0개)`, `[BoatFight] 클라이언트 시작 v0.0.1 (플레이어 zacsded123, 컨트롤러 0개)` 확인, 두 스크립트 모두 오류·경고 없음, 확인 뒤 플레이 중지 ② 편집 모드 트리에 Rojo 동기화 결과 확인: `ReplicatedStorage.Shared.GameInfo`, `ServerScriptService.Server.Main`, `StarterPlayer.StarterPlayerScripts.Client.Main` ③ `localhost:34872` rojo serve 응답 확인 (rojo 7.7.1) ④ §8 1-2 플레이테스트 항목 체크, §1 갱신, 이 줄을 담은 커밋에 태그 `setup-done` (D-43). **참고**: 출력 창에 `[Rojo-Warn] Disconnected from an error: Couldn't connect to the Rojo server.`가 한 번 남아 있었음(플레이테스트 전 편집 모드 로그. 지금 rojo serve는 응답함 → 플러그인 재연결 필요할 수 있음). `Assistant plugin version changed` 경고와 `ContentId: rbxassetid://203785492 failed` 메시지는 Studio 자체 메시지로 BoatFight 코드와 무관. [사용자] Studio 항목 7개는 체크하지 않음(사용자가 확인). push는 하지 않음 (Opus 최종 검증 뒤, D-48·D-50). 결정 변경 없음.
 - **2026-12-02** — [검증 완료] (Opus): 1-2 커밋·원격 연결·D-52 반영 통과. 커밋 4개(0fbcac7, 990301a, ce71ccf, 702cf91) git fsck 이상 없음, HEAD와 PC 파일 일치, origin = https://github.com/zacsd123/boatfight.git 확인, push 없음 확인, D-52·§0·§5·CLAUDE.md 역할·§10 순서 일치
 - **2026-12-02** — [검증 대기] 1-2 커밋·원격 연결·D-52 반영 (Sonnet 5.5, 컴퓨터의 Claude Code): ① §10에 [사고·해결]·[검증 완료](Git 규칙 반영) 두 줄 추가 ② D-52(repo 수정·커밋은 컴퓨터의 Claude Code가 직접) 추가 — §3 작업 방식 표, §5, §0, CLAUDE.md 역할 ③ 커밋 3개: `990301a` 도구 버전 고정(rokit.toml), `ce71ccf` 개발 문서·작업 규칙 갱신(D-47~D-52), 이 줄을 담은 커밋 ④ `git remote add origin https://github.com/zacsd123/boatfight.git` (D-49), push는 하지 않음 ⑤ §8 1-2 해당 두 항목 체크, §1 갱신. 커밋 전 `stylua --check src` 통과·selene 0 errors · 0 warnings. 결정 1개 추가 (제안 1). 남은 것: [사용자] Studio 작업, MCP 연결 후 플레이테스트 확인·`setup-done` 태그, [Opus] 최종 검증, push
 - **2026-12-01** — [사고·해결] (Sonnet 5.5, claude.ai): Git 규칙 반영본을 PC에 쓸 때 커밋 도구가 저장 지연으로 직전 편집본(49626바이트)을 올려 §10의 Opus 검증 완료 줄만 빠짐. 재시도는 자동 권한 검사에서 막혀 중단. 컴퓨터의 Claude Code가 줄을 추가해 해결
