@@ -43,7 +43,7 @@ repo 파일 수정과 커밋은 컴퓨터의 Claude Code(Sonnet 5.5)가 직접 �
 | 항목 | 내용 |
 |---|---|
 | 현재 단계 | 1단계 기본 세팅 → **1-2 개발 환경** (파일 작업 검증 완료, 로컬 도구 설치·검사·`rojo serve`·커밋·원격 연결·플레이테스트 확인·태그 `setup-done`까지 완료, push 전) |
-| 다음 할 일 | ① 사용자: Studio 작업 체크박스 7개 확인·체크 (§8 1-2 "Roblox Studio — 사용자". 플레이테스트 때 Studio 연결·Rojo 동기화·MCP는 동작했음. Place ID 기록 칸은 비어 있음) ② Opus: 1-2 최종 검증 ③ Claude Code(로컬): 검증 통과 뒤 push (`git push -u origin main` → `git push origin setup-done`) |
+| 다음 할 일 | ① Opus: 1-2 최종 검증 (§7-1) ② Claude Code(로컬): 검증 통과 뒤 push (`git push -u origin main` → `git push origin setup-done`). [사용자] Studio 항목 7개는 사용자 확인으로 체크 완료, Place ID `132046617255135` 기록됨 |
 | 확인이 필요한 결정 | D-09 ~ D-18 (GDD를 쓰면서 Claude가 채운 세부 규칙. 특히 D-09는 원래 아이디어와 다름) |
 | 마지막 갱신 | 2026-12-03 |
 
@@ -363,13 +363,13 @@ Sonnet이 §10에 `[검증 대기]`로 남긴 작업을 Opus가 아래 순서로
 
 위의 도구 설치와 동시에 진행해도 된다. 단, Rojo 플러그인 Connect는 `rojo serve`가 실행된 뒤에 한다.
 
-- [ ] [사용자] Roblox Studio 최신 버전으로 업데이트
-- [ ] [사용자] 새 Place 만들기 (Baseplate 템플릿) → 바로 퍼블리시 → Place ID 기록: `__________`
-- [ ] [사용자] 게임 설정 → 보안 → Studio의 API 서비스 접근 켜기
-- [ ] [사용자] Studio의 Rojo 플러그인에서 Connect
-- [ ] [사용자] Studio MCP 켜기: Assistant → Manage MCP Servers → "Enable Studio as MCP server"
-- [ ] [사용자] Claude Code 연결: Assistant 설정 → MCP Servers → Quick connect에서 Claude Code 켜기 (안 보이면 [공식 문서](https://create.roblox.com/docs/studio/mcp)의 CLI 연결 방법 사용) → Claude Code 재시작
-- [ ] [사용자] Manage MCP Servers에서 초록 표시로 연결 확인
+- [x] [사용자] Roblox Studio 최신 버전으로 업데이트 (사용자 확인, 2026-12-03)
+- [x] [사용자] 새 Place 만들기 (Baseplate 템플릿) → 바로 퍼블리시 → Place ID 기록: `132046617255135` (사용자 확인, 2026-12-03. 게임 이름 "보트 전투". Place ID는 같은 날 플레이테스트 세션이 Studio에서 읽어 §10에 적은 값을 옮겨 적음)
+- [x] [사용자] 게임 설정 → 보안 → Studio의 API 서비스 접근 켜기 (사용자 확인, 2026-12-03)
+- [x] [사용자] Studio의 Rojo 플러그인에서 Connect (사용자 확인, 2026-12-03. 플레이테스트 때 Rojo 동기화 결과도 확인됨, §10)
+- [x] [사용자] Studio MCP 켜기: Assistant → Manage MCP Servers → "Enable Studio as MCP server" (사용자 확인, 2026-12-03)
+- [x] [사용자] Claude Code 연결: Assistant 설정 → MCP Servers → Quick connect에서 Claude Code 켜기 (안 보이면 [공식 문서](https://create.roblox.com/docs/studio/mcp)의 CLI 연결 방법 사용) → Claude Code 재시작 (사용자 확인, 2026-12-03. 이 repo에는 CLI 방법으로 `claude mcp add --transport stdio Roblox_Studio -- "cmd.exe" "/c" "cd /d %LOCALAPPDATA%\Roblox && .\mcp.bat"` 등록, `claude mcp list` Connected)
+- [x] [사용자] Manage MCP Servers에서 초록 표시로 연결 확인 (사용자 확인, 2026-12-03)
 
 **연결 확인과 마무리**
 - [x] [Claude Code·로컬] 미커밋 작업 커밋 (작은 할 일 단위, D-47): ① rokit.toml (도구 버전 고정) ② docs/DEVELOPMENT.md·CLAUDE.md (1-2 로컬 작업 기록, Git 규칙 D-47~D-51) (Sonnet 5.5, 2026-12-02 — ① `990301a` "1-2: 도구 버전 고정 (rokit.toml)" ② `ce71ccf` "1-2: 개발 문서·작업 규칙 갱신 (1-2 로컬 작업 기록, Git 규칙 D-47~D-52)". 커밋 전 `stylua --check src` 통과, selene 0 errors · 0 warnings · 0 parse errors)
@@ -530,6 +530,7 @@ Throwable (Model, PrimaryPart = Body)
 
 최신 항목을 위에 추가한다.
 
+- **2026-12-03** — [검증 대기] 1-2 사용자 Studio 항목 확인 기록 (Sonnet 5.5, 컴퓨터의 Claude Code): ① 사용자가 채팅에서 §8 1-2 "Roblox Studio — 사용자" 7개를 모두 했다고 알려 와 7개 체크 (각 항목에 `사용자 확인, 2026-12-03`) ② Place ID `132046617255135`(게임 이름 "보트 전투")를 §8에 기록 — 아래 플레이테스트 확인 줄의 placeId를 옮긴 값이며 사용자가 직접 대조한 것은 아님 ③ Studio MCP는 이 repo에 `claude mcp add --transport stdio Roblox_Studio -- "cmd.exe" "/c" "cd /d %LOCALAPPDATA%\Roblox && .\mcp.bat"`로 등록(사용자가 준 공식 문서 명령, `MSYS_NO_PATHCONV=1`로 실행), `claude mcp list` Connected ④ `rojo serve` `localhost:34872` 응답 확인 (rojo 7.7.1) ⑤ §1 갱신. 태그 `setup-done`는 앞선 플레이테스트 커밋 `4e1986e`에 있고 옮기지 않음. push는 하지 않음 (Opus 최종 검증 뒤, D-48·D-50). 결정 변경 없음. 남은 것: [Opus] 1-2 최종 검증, push
 - **2026-12-03** — [검증 대기] 1-2 플레이테스트 확인·태그 (Sonnet 5.5, 컴퓨터의 Claude Code): ① Studio MCP로 연결된 Studio("보트 전투", placeId 132046617255135)에서 플레이테스트 실행 → 출력 창에 `[BoatFight] 서버 시작 v0.0.1 (서비스 0개)`, `[BoatFight] 클라이언트 시작 v0.0.1 (플레이어 zacsded123, 컨트롤러 0개)` 확인, 두 스크립트 모두 오류·경고 없음, 확인 뒤 플레이 중지 ② 편집 모드 트리에 Rojo 동기화 결과 확인: `ReplicatedStorage.Shared.GameInfo`, `ServerScriptService.Server.Main`, `StarterPlayer.StarterPlayerScripts.Client.Main` ③ `localhost:34872` rojo serve 응답 확인 (rojo 7.7.1) ④ §8 1-2 플레이테스트 항목 체크, §1 갱신, 이 줄을 담은 커밋에 태그 `setup-done` (D-43). **참고**: 출력 창에 `[Rojo-Warn] Disconnected from an error: Couldn't connect to the Rojo server.`가 한 번 남아 있었음(플레이테스트 전 편집 모드 로그. 지금 rojo serve는 응답함 → 플러그인 재연결 필요할 수 있음). `Assistant plugin version changed` 경고와 `ContentId: rbxassetid://203785492 failed` 메시지는 Studio 자체 메시지로 BoatFight 코드와 무관. [사용자] Studio 항목 7개는 체크하지 않음(사용자가 확인). push는 하지 않음 (Opus 최종 검증 뒤, D-48·D-50). 결정 변경 없음.
 - **2026-12-02** — [검증 완료] (Opus): 1-2 커밋·원격 연결·D-52 반영 통과. 커밋 4개(0fbcac7, 990301a, ce71ccf, 702cf91) git fsck 이상 없음, HEAD와 PC 파일 일치, origin = https://github.com/zacsd123/boatfight.git 확인, push 없음 확인, D-52·§0·§5·CLAUDE.md 역할·§10 순서 일치
 - **2026-12-02** — [검증 대기] 1-2 커밋·원격 연결·D-52 반영 (Sonnet 5.5, 컴퓨터의 Claude Code): ① §10에 [사고·해결]·[검증 완료](Git 규칙 반영) 두 줄 추가 ② D-52(repo 수정·커밋은 컴퓨터의 Claude Code가 직접) 추가 — §3 작업 방식 표, §5, §0, CLAUDE.md 역할 ③ 커밋 3개: `990301a` 도구 버전 고정(rokit.toml), `ce71ccf` 개발 문서·작업 규칙 갱신(D-47~D-52), 이 줄을 담은 커밋 ④ `git remote add origin https://github.com/zacsd123/boatfight.git` (D-49), push는 하지 않음 ⑤ §8 1-2 해당 두 항목 체크, §1 갱신. 커밋 전 `stylua --check src` 통과·selene 0 errors · 0 warnings. 결정 1개 추가 (제안 1). 남은 것: [사용자] Studio 작업, MCP 연결 후 플레이테스트 확인·`setup-done` 태그, [Opus] 최종 검증, push
