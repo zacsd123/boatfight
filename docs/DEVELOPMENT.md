@@ -42,8 +42,8 @@ repo 파일 수정과 커밋은 컴퓨터의 Claude Code(Sonnet 5.5)가 직접 �
 
 | 항목 | 내용 |
 |---|---|
-| 현재 단계 | 1단계 기본 세팅 → **1-2 개발 환경** (파일 작업 검증 완료, 로컬 도구 설치·검사·`rojo serve`·커밋·원격 연결·플레이테스트 확인·태그 `setup-done`까지 완료, push 전) |
-| 다음 할 일 | ① Opus: 1-2 최종 검증 (§7-1) ② Claude Code(로컬): 검증 통과 뒤 push (`git push -u origin main` → `git push origin setup-done`). [사용자] Studio 항목 7개는 사용자 확인으로 체크 완료, Place ID `132046617255135` 기록됨 |
+| 현재 단계 | **1단계 기본 세팅 완료** (1-2 Opus 최종 검증 통과 2026-12-03, 태그 `setup-done`, push 진행 중). 다음은 2단계 모델링 (2-A 규격) |
+| 다음 할 일 | ① 2단계 시작 전 기획서 보강: 아트 방향 (§9) → D-27 확정 ② 2-A 규격 (`docs/model-spec.md`, 맵 규격) ③ 1-1에 남은 D-09~D-18 확인 (그대로 갈지, 바꿀지). Place ID `132046617255135`는 Studio에서 읽은 값이며 사용자 대조 전 |
 | 확인이 필요한 결정 | D-09 ~ D-18 (GDD를 쓰면서 Claude가 채운 세부 규칙. 특히 D-09는 원래 아이디어와 다름) |
 | 마지막 갱신 | 2026-12-03 |
 
@@ -55,7 +55,7 @@ repo 파일 수정과 커밋은 컴퓨터의 Claude Code(Sonnet 5.5)가 직접 �
 
 | 단계 | 내용 | 예상 | 시작일 | 완료일 | 상태 |
 |---|---|---|---|---|---|
-| 1단계 | 기본 세팅 (1-1 기획 확정, 1-2 개발 환경) | 1주 | 2026-11-15 | | 진행 중 (1-1 완료, 1-2 파일 작업 완료) |
+| 1단계 | 기본 세팅 (1-1 기획 확정, 1-2 개발 환경) | 1주 | 2026-11-15 | 2026-12-03 | 완료 (1-2 Opus 최종 검증 통과, 태그 `setup-done`. 1-1의 D-09~D-18 확인은 남음) |
 | 2단계 | 모델링 (2-A 규격, 2-B 그레이박스) | 1주 | | | 대기 |
 | M1 | 배 이동 | 1주 | | | 대기 |
 | M2 | 던지기 → 피해 → 침몰 | 1~2주 | | | 대기 |
@@ -375,7 +375,7 @@ Sonnet이 §10에 `[검증 대기]`로 남긴 작업을 Opus가 아래 순서로
 - [x] [Claude Code·로컬] 미커밋 작업 커밋 (작은 할 일 단위, D-47): ① rokit.toml (도구 버전 고정) ② docs/DEVELOPMENT.md·CLAUDE.md (1-2 로컬 작업 기록, Git 규칙 D-47~D-51) (Sonnet 5.5, 2026-12-02 — ① `990301a` "1-2: 도구 버전 고정 (rokit.toml)" ② `ce71ccf` "1-2: 개발 문서·작업 규칙 갱신 (1-2 로컬 작업 기록, Git 규칙 D-47~D-52)". 커밋 전 `stylua --check src` 통과, selene 0 errors · 0 warnings · 0 parse errors)
 - [x] [Claude Code·로컬] 원격 연결: git remote add origin https://github.com/zacsd123/boatfight.git (D-49). push는 1-2 최종 검증 뒤 (Sonnet 5.5, 2026-12-02 — `git remote -v`로 origin 확인, push는 하지 않음)
 - [x] [Claude Code·로컬] (MCP 연결 후) 플레이테스트 실행 → 서버·클라이언트 시작 출력 확인 (`get_console_output`로 `[BoatFight] 서버 시작 v0.0.1 (서비스 0개)`와 `[BoatFight] 클라이언트 시작 v0.0.1 (플레이어 …, 컨트롤러 0개)` 확인) → 커밋 + 태그 `setup-done` (Sonnet 5.5, 2026-12-03 — Studio MCP `start_stop_play`로 플레이테스트 실행, 서버·클라이언트 출력 두 줄 확인 후 중지. 태그 `setup-done`는 이 기록을 담은 커밋에 붙임)
-- [ ] [Opus] 1-2 최종 검증 (§7-1)
+- [x] [Opus] 1-2 최종 검증 (§7-1) (Opus 검증, 2026-12-03)
 - [ ] [Claude Code·로컬] push: git push -u origin main 후 git push origin setup-done (1-2 끝, D-48·D-50)
 
 **막히면**
@@ -530,6 +530,7 @@ Throwable (Model, PrimaryPart = Body)
 
 최신 항목을 위에 추가한다.
 
+- **2026-12-03** — [검증 완료] (Opus): 1-2 최종 검증 통과. 커밋 7개 git fsck 이상 없음, 태그 setup-done = 4e1986e, HEAD와 PC 파일 일치, src·설정은 검증본에서 바뀌지 않음(rojo build·stylua·luau-lsp 통과 유지, selene 0 warnings 로컬 기록), 플레이테스트 기록과 1단계 완료 기준 충족, origin 연결·push 없음 확인. Place ID는 Studio에서 읽은 값이며 사용자 대조 전
 - **2026-12-03** — [검증 대기] 1-2 사용자 Studio 항목 확인 기록 (Sonnet 5.5, 컴퓨터의 Claude Code): ① 사용자가 채팅에서 §8 1-2 "Roblox Studio — 사용자" 7개를 모두 했다고 알려 와 7개 체크 (각 항목에 `사용자 확인, 2026-12-03`) ② Place ID `132046617255135`(게임 이름 "보트 전투")를 §8에 기록 — 아래 플레이테스트 확인 줄의 placeId를 옮긴 값이며 사용자가 직접 대조한 것은 아님 ③ Studio MCP는 이 repo에 `claude mcp add --transport stdio Roblox_Studio -- "cmd.exe" "/c" "cd /d %LOCALAPPDATA%\Roblox && .\mcp.bat"`로 등록(사용자가 준 공식 문서 명령, `MSYS_NO_PATHCONV=1`로 실행), `claude mcp list` Connected ④ `rojo serve` `localhost:34872` 응답 확인 (rojo 7.7.1) ⑤ §1 갱신. 태그 `setup-done`는 앞선 플레이테스트 커밋 `4e1986e`에 있고 옮기지 않음. push는 하지 않음 (Opus 최종 검증 뒤, D-48·D-50). 결정 변경 없음. 남은 것: [Opus] 1-2 최종 검증, push
 - **2026-12-03** — [검증 대기] 1-2 플레이테스트 확인·태그 (Sonnet 5.5, 컴퓨터의 Claude Code): ① Studio MCP로 연결된 Studio("보트 전투", placeId 132046617255135)에서 플레이테스트 실행 → 출력 창에 `[BoatFight] 서버 시작 v0.0.1 (서비스 0개)`, `[BoatFight] 클라이언트 시작 v0.0.1 (플레이어 zacsded123, 컨트롤러 0개)` 확인, 두 스크립트 모두 오류·경고 없음, 확인 뒤 플레이 중지 ② 편집 모드 트리에 Rojo 동기화 결과 확인: `ReplicatedStorage.Shared.GameInfo`, `ServerScriptService.Server.Main`, `StarterPlayer.StarterPlayerScripts.Client.Main` ③ `localhost:34872` rojo serve 응답 확인 (rojo 7.7.1) ④ §8 1-2 플레이테스트 항목 체크, §1 갱신, 이 줄을 담은 커밋에 태그 `setup-done` (D-43). **참고**: 출력 창에 `[Rojo-Warn] Disconnected from an error: Couldn't connect to the Rojo server.`가 한 번 남아 있었음(플레이테스트 전 편집 모드 로그. 지금 rojo serve는 응답함 → 플러그인 재연결 필요할 수 있음). `Assistant plugin version changed` 경고와 `ContentId: rbxassetid://203785492 failed` 메시지는 Studio 자체 메시지로 BoatFight 코드와 무관. [사용자] Studio 항목 7개는 체크하지 않음(사용자가 확인). push는 하지 않음 (Opus 최종 검증 뒤, D-48·D-50). 결정 변경 없음.
 - **2026-12-02** — [검증 완료] (Opus): 1-2 커밋·원격 연결·D-52 반영 통과. 커밋 4개(0fbcac7, 990301a, ce71ccf, 702cf91) git fsck 이상 없음, HEAD와 PC 파일 일치, origin = https://github.com/zacsd123/boatfight.git 확인, push 없음 확인, D-52·§0·§5·CLAUDE.md 역할·§10 순서 일치
