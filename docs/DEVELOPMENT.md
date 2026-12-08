@@ -452,7 +452,8 @@ Throwable (Model, PrimaryPart = Body)
 
 2-B는 경기 Place(지금 Place) 하나만 다룬다 (D-57, D-59).
 
-- [ ] 바다 평면 (반지름 200, D-23)
+- [x] 시작 전 확인 (Sonnet 5.5, 2026-12-08): 열린 Place가 `132046617255135`임을 `game.PlaceId`로 확인. Rojo 연결 상태(`rojo serve` 7.7.1 실행 중, `__Rojo_SessionLock` 있음)에서 `ServerStorage.Assets.Boats`, `ReplicatedStorage.Assets.Throwables`, `Workspace.Arena`, `Workspace.Boats`를 만들고, `src/shared/GameInfo.luau`에 임시 줄을 넣어 Rojo가 Studio로 동기화하게 한 뒤에도 네 폴더가 남아 있음을 확인 (줄은 바로 되돌려 `git diff` 없음, 되돌린 것도 Studio에 동기화됨). 단 Rojo 플러그인을 끊었다 다시 연결하는 전체 대조는 하지 않았음 (model-spec §2)
+- [x] 바다 평면 (반지름 200, D-23) (Sonnet 5.5, 2026-12-08 — `Workspace.Arena.Sea`, model-spec §5-7 값을 스크립트로 다시 읽어 14개 항목 일치. 규격 밖 조치: 템플릿 기본 Baseplate(2048 × 16 × 2048, 윗면 Y 0)가 Sea 윗면과 겹쳐 깜빡이고 배가 닿으므로 Y -58로 내려 윗면을 -50에 둠)
 - [ ] 배: 직육면체 + 규격대로 Attachment·Hitbox
 - [ ] 물건 6종: 색깔 블록 (S/M/L 크기)
 - [ ] 수리 부표 4, 스폰 지점 8 (D-58), 엄폐물 5 (D-67, 이전: 4~6) — 좌표·크기는 model-spec §5
