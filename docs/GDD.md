@@ -1,6 +1,6 @@
 # BoatFight 기획서 v0.1
 
-> 상태: 1-1 결정 확정 (2026-12-01). D-09~D-18 확인 결과 반영 (사용자 답 2026-12-03, 반영 2026-12-05): 최대 8인, 로비·경기 Place 분리, 수리 미니게임 폐지
+> 상태: 1-1 결정 확정 (2026-12-01). D-09~D-18 확인 결과 반영 (사용자 답 2026-12-03, 반영 2026-12-05): 최대 8인, 로비·경기 Place 분리, 수리 미니게임 폐지. 아트 방향 확정 (사용자 답 2026-12-08, D-60~D-62): 원신풍 스타일라이즈드, §16
 > 수치는 전부 [balance.md](balance.md)에서 관리. `[테스트]` 표시는 M1~M2 플레이테스트 후 확정.
 > 이 문서의 규칙 중 일부는 아직 **제안** 상태. 각 결정의 출처와 상태(확정·제안·보류)는 [DEVELOPMENT.md](DEVELOPMENT.md) §3 결정 기록 참고.
 
@@ -25,6 +25,7 @@
 | 탈락자 | 관전 (갈매기 놀이는 출시 후 후보) |
 | 탄약 | 기본 상자 무한 + 특수 물건 2칸 장착, 물건마다 쿨다운 |
 | 과금 공정성 | 업그레이드 효과 상한 +30%. 현질 물건은 성능이 비슷한 대신 효과·소리가 다름 |
+| 아트 (2-A, 2026-12-08) | 스타일·색감·크기 느낌 확정 (D-60~D-62): 원신풍 스타일라이즈드, 바다는 밝은 청록색·배는 플레이어마다 다른 색 8가지·폭풍은 어두운 회색·보라, 작은 1인용 보트에 과장된 소품. 상세는 §16 |
 
 ## 4. 게임 루프
 
@@ -174,3 +175,35 @@
 - 탈락자 갈매기 놀이 (작은 물건 떨구기)
 - 추가 물건: 고무오리 (물 위에서 튕김), 수박 (넓은 판정), 닻 (느리고 강함), 생선 (밀쳐내기)
 - 배 스킨, 배끼리 충돌 피해, 콘솔 조작
+
+## 16. 아트 방향
+
+> 2-A의 아트 방향 항목 (사용자 답 2026-12-08, D-60~D-62). 이전 결정 D-27 (로우폴리 + 밝은 카툰 색감)은 사용자가 원신 같은 느낌을 원해서 D-60으로 대체됨. 출처와 사용자 원문은 [DEVELOPMENT.md](DEVELOPMENT.md) §3 참고.
+
+### 16-1. 아트 결정
+
+| 항목 | 결정 | 번호 |
+|---|---|---|
+| 스타일 | 원신풍 스타일라이즈드. 둥글고 단순한 형태 + 손그림 텍스처 + Soft 조명·블룸. 손그림 텍스처는 배와 물건 6종에만 그리고, 바다·하늘·폭풍은 색과 조명으로 처리 | D-60 |
+| 색감 | 바다는 밝은 청록색, 배는 플레이어마다 다른 색 8가지 (8명이 섞여 싸울 때 누구를 노릴지 알아보기 위해), 폭풍은 어두운 회색·보라로 안전 구역과 확실히 구분 | D-61 |
+| 크기 느낌 | 작은 1인용 보트에 과장된 소품. 물건은 실제보다 크게 만들어 멀리서도 날아오는 게 보이게 한다. 정확한 배 크기와 사거리는 기존 계획대로 M2에서 확정 | D-62 |
+
+- 배 길이·판정 반경·사거리 수치는 balance.md §1·§2 (`[테스트]`). M2에서 확정 (§14)
+
+### 16-2. Roblox 기술 제약 (2026-12-08 Opus 조사)
+
+- 커스텀 셰이더를 지원하지 않아 진짜 셀 셰이딩은 불가 → 손그림 텍스처와 조명으로 느낌을 낸다 (https://devforum.roblox.com/t/are-there-efficient-methods-for-cel-shading-on-roblox/286761)
+- 외곽선(Highlight)은 클라이언트에서 동시에 31개까지만 보이고, 넘는 것은 무시됨 (https://create.roblox.com/docs/effects/highlighting)
+- `Lighting.LightingStyle`의 Soft는 부드러운 스타일라이즈드 빛. 저사양 모바일은 부하가 크면 Soft로 내려감. 손그림 텍스처는 SurfaceAppearance로 입힘 (https://create.roblox.com/docs/onboarding/artists)
+- 후처리: Bloom, ColorCorrection, SunRays (https://create.roblox.com/docs/environment/post-processing-effects)
+- 캐릭터는 플레이어 각자의 Roblox 아바타 그대로 (애니 캐릭터 아님)
+
+### 16-3. 레퍼런스
+
+레퍼런스는 이미지 없이 링크만 둔다. 원신 이미지는 저작권이 있어 분위기 참고용이고, 게임이나 repo에 이미지·에셋을 넣지 않는다. 모양은 베끼지 않고 우리 식으로 만든다.
+
+1. 골든 애플 제도 → 아레나 분위기 (맑은 물, 섬, 하늘): https://genshin-impact.fandom.com/wiki/Golden_Apple_Archipelago
+2. 웨이브라이더 (원신의 1인용 보트) → 배 크기와 느낌: https://game8.co/games/Genshin-Impact/archives/333642
+3. 세이라이섬의 뇌우 → 폭풍 구역 색 (어두운 보라, 번개): https://genshin-impact.fandom.com/wiki/File:SeiraiIslandView.png
+4. GDC 강연 "Crafting an Anime Style Open World" → 아트 원칙: https://gdcvault.com/play/1027538/-Genshin-Impact-Crafting-an
+5. Roblox 손그림 텍스처 섬 예시 → Roblox에서 이 방향이 되는 근거: https://devforum.roblox.com/t/stylized-island-scene-hand-painted-textures/1470220
