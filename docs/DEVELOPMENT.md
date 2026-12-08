@@ -456,7 +456,7 @@ Throwable (Model, PrimaryPart = Body)
 - [x] 바다 평면 (반지름 200, D-23) (Sonnet 5.5, 2026-12-08 — `Workspace.Arena.Sea`, model-spec §5-7 값을 스크립트로 다시 읽어 14개 항목 일치. 규격 밖 조치: 템플릿 기본 Baseplate(2048 × 16 × 2048, 윗면 Y 0)가 Sea 윗면과 겹쳐 깜빡이고 배가 닿으므로 Y -58로 내려 윗면을 -50에 둠)
 - [x] 배: 직육면체 + 규격대로 Attachment·Hitbox (Sonnet 5.5, 2026-12-08 — `ServerStorage.Assets.Boats.Default`, model-spec §3-1~§3-4·§3-8. `Hull`·`Hitbox`·Attachment 3개·`Hull.PivotOffset`·Attribute `PlayerColor`·`Visual`·`DamageStates`(`Intact`·`Cracked/Crack`·`Wrecked/Hole`)·`WeldConstraint`·`PrimaryPart`를 스크립트로 다시 읽어 37개 항목 일치. 규격에 없어 정한 것: `Hull` 색은 임시 8색의 슬롯 1 빨강 (220, 60, 60), `WeldConstraint` 이름은 `HullWeld`로 각 파트 안에 둠)
 - [x] 물건 6종: 색깔 블록 (S/M/L 크기) (Sonnet 5.5, 2026-12-08 — `ReplicatedStorage.Assets.Throwables`의 `Crate`·`Chair`·`Rock`·`Plunger`·`Toilet`·`GoldenToilet`, model-spec §4-1·§4-2·§4-5. 이름·`PrimaryPart`·`Body` Size·색·속성·`PivotOffset`·`Grip`과 "가장 긴 변 ≤ 판정 지름"(D-63)을 스크립트로 다시 읽어 49개 항목 일치. 규격에 없어 정한 것: 템플릿 위치는 모두 원점 (0, 0, 0))
-- [ ] 수리 부표 4, 스폰 지점 8 (D-58), 엄폐물 5 (D-67, 이전: 4~6) — 좌표·크기는 model-spec §5
+- [x] 수리 부표 4, 스폰 지점 8 (D-58), 엄폐물 5 (D-67, 이전: 4~6) — 좌표·크기는 model-spec §5 (Sonnet 5.5, 2026-12-08 — `Workspace.Arena`의 `Spawns/Spawn1~8`·`Buoys/Buoy1~4`(`Zone`·`Float`)·`Covers/Cover1~5`, model-spec §5-2~§5-5·§5-7. 좌표는 표의 값 그대로. 위치·방향·모양·Size·색·속성과 파생 검산(중심 거리 170·110·65, 이웃 스폰 130.1, 부표–스폰 80.3, 엄폐물 여유 > 0, 스폰 LookVector가 원점을 향함)을 스크립트로 다시 읽어 92개 항목 일치. 규격에 없어 정한 것: 없음)
 - 이동: 로비 섬(상점 지점, 대기 표시판 자리)은 2-B에서 만들지 않는다. 로비 Place는 M3의 "로비 Place" 항목에서 만든다 (D-53, D-57)
 
 **2단계 완료 기준**: model-spec.md 작성 · 그레이박스 맵에서 배 1척을 스폰 위치에 놓을 수 있음
